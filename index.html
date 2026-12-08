@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115-1 數學教育理論與實務｜洛可可課程檔案沙龍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FAF5EC;
+      --cream: #FFFDF8;
+      --parchment: #F3EAD9;
+      --rose-light: #F6E4E6;
+      --rose: #DFB4B9;
+      --rose-deep: #A9636E;
+      --blue-light: #E4EEF2;
+      --blue: #B7CFDC;
+      --blue-deep: #527387;
+      --sage-light: #E8F0E9;
+      --sage-deep: #5E7963;
+      --gold-light: #F2E4C2;
+      --gold: #C8A154;
+      --gold-deep: #967029;
+      --ink: #3B272B;
+      --ink-soft: #63494E;
+      --shadow-soft: 0 12px 32px rgba(92, 62, 46, 0.10);
+      --shadow-gold: 0 6px 20px rgba(176, 134, 58, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Serif TC', 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(223, 180, 185, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(183, 207, 220, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(232, 211, 162, 0.20) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8A154' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M42 6 C50 18 66 18 78 42 C66 66 50 66 42 78 C34 66 18 66 6 42 C18 18 34 18 42 6 Z'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3Cpath d='M0 0 Q21 21 0 42 M84 0 Q63 21 84 42 M0 84 Q21 63 0 42 M84 84 Q63 63 84 42'/%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    a { color: var(--blue-deep); text-decoration: none; border-bottom: 1px dashed rgba(82, 115, 135, 0.45); transition: all 0.2s ease; }
+    a:hover { color: var(--rose-deep); border-bottom-color: var(--rose-deep); }
+
+    /* Top Ornamental Banner */
+    .salon-header {
+      position: relative;
+      max-width: 1260px;
+      margin: 26px auto 18px;
+      padding: 36px 40px 28px;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FBF3E8 52%, #F6ECF0 100%);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 6px #FFFDF9, inset 0 0 0 7.5px rgba(200, 161, 84, 0.48);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .corner-tl { top: 10px; left: 10px; }
+    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    .eyebrow {
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-deep);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .salon-title {
+      font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .salon-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .flourish-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px auto 16px;
+      max-width: 520px;
+    }
+    .flourish-divider::before,
+    .flourish-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid rgba(200, 161, 84, 0.55);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(150, 112, 41, 0.08);
+    }
+    .meta-pill strong { color: var(--ink); }
+
+    /* Search & Phase Filter Row */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      width: min(380px, 100%);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 38px 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--rose-deep);
+      box-shadow: 0 0 0 3px rgba(223, 180, 185, 0.35);
+    }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-deep);
+      pointer-events: none;
+    }
+    .search-results-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 60;
+      text-align: left;
+      display: none;
+    }
+    .search-results-dropdown.open { display: block; }
+    .search-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(200, 161, 84, 0.22);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--rose-light); }
+    .search-item-unit { font-size: 0.78rem; color: var(--gold-deep); font-weight: 600; }
+    .search-item-title { font-size: 0.9rem; color: var(--ink); font-weight: 600; }
+    .search-item-snippet { font-size: 0.8rem; color: var(--ink-soft); }
+
+    /* Main Container */
+    .salon-container {
+      max-width: 1260px;
+      margin: 0 auto 48px;
+      padding: 0 18px;
+    }
+
+    /* Chronological Course Tab Bar (Level 1) */
+    .timeline-nav-wrapper {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .phase-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(200, 161, 84, 0.35);
+    }
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .phase-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 161, 84, 0.55);
+      background: var(--cream);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .phase-pill:hover { background: var(--gold-light); color: var(--ink); }
+    .phase-pill.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #FFFDF9;
+      border-color: var(--gold-deep);
+      box-shadow: 0 3px 10px rgba(150, 112, 41, 0.25);
+    }
+
+    .course-tabs-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .course-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 9px 14px;
+      border-radius: 16px;
+      border: 1.2px solid rgba(200, 161, 84, 0.55);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 100%);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      min-width: 132px;
+      text-align: left;
+    }
+    .course-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose-deep);
+      background: linear-gradient(180deg, #FFFDF9 0%, var(--rose-light) 100%);
+      box-shadow: var(--shadow-gold);
+    }
+    .course-tab.active {
+      background: linear-gradient(145deg, #F6E2E5 0%, #F2E2C4 55%, #E3EEF3 100%);
+      border: 1.8px solid var(--gold-deep);
+      box-shadow: 0 6px 18px rgba(169, 99, 110, 0.22), inset 0 0 0 2px rgba(255, 253, 249, 0.8);
+    }
+    .course-tab.hidden-by-phase { display: none; }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .tab-count {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Main Salon Stage */
+    .salon-stage {
+      position: relative;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 32px 36px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(200, 161, 84, 0.35);
+      animation: fadeSlide 0.32s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Unit Header */
+    .unit-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid rgba(200, 161, 84, 0.4);
+    }
+    .unit-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-light), var(--gold-light));
+      border: 1px solid rgba(200, 161, 84, 0.6);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .unit-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .unit-en-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .unit-presenter-box {
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--blue-light), #FFFDF9);
+      border: 1px solid rgba(82, 115, 135, 0.35);
+      font-size: 0.86rem;
+      color: var(--blue-deep);
+      min-width: 210px;
+    }
+    .unit-presenter-box strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    /* Level 2: Focus Sub-Tabs (每一個重點做成一個分頁模式) */
+    .subtabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(246, 228, 230, 0.48), rgba(242, 228, 194, 0.42), rgba(228, 238, 242, 0.48));
+      border: 1px solid rgba(200, 161, 84, 0.45);
+    }
+    .subtab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 161, 84, 0.55);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtab-btn:hover {
+      background: #FFFDF9;
+      color: var(--ink);
+      border-color: var(--rose-deep);
+    }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, var(--rose-deep) 0%, #8E4A56 100%);
+      color: #FFFDF9;
+      border-color: #8E4A56;
+      box-shadow: 0 4px 12px rgba(142, 74, 86, 0.28);
+    }
+    .subtab-btn.focus-tab.active {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, #3F5D70 100%);
+      border-color: #3F5D70;
+      box-shadow: 0 4px 12px rgba(63, 93, 112, 0.28);
+    }
+
+    /* Subtab Content Cards */
+    .rococo-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF6EE 100%);
+      border: 1.2px solid rgba(200, 161, 84, 0.55);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(92, 62, 46, 0.06);
+    }
+    .rococo-card.rose-tint {
+      background: linear-gradient(145deg, #FFFDF9 0%, #FDF2F4 100%);
+      border-color: rgba(169, 99, 110, 0.42);
+    }
+    .rococo-card.blue-tint {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F0F6F9 100%);
+      border-color: rgba(82, 115, 135, 0.42);
+    }
+    .rococo-card.sage-tint {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F2F7F3 100%);
+      border-color: rgba(94, 121, 99, 0.42);
+    }
+
+    .card-heading {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-lead {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .ornate-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ornate-list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--ink-soft);
+    }
+    .ornate-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--gold-deep);
+    }
+
+    /* Math Equation Cartouche (Unit 1B) */
+    .math-cartouche {
+      margin: 16px 0;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FFFDF9, var(--gold-light));
+      border: 1.5px solid var(--gold);
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 0 0 4px #FFFDF9;
+    }
+    .math-cartouche small {
+      display: block;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* Student Discussion Filters & Cards */
+    .student-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .student-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 161, 84, 0.55);
+      background: var(--cream);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .student-chip.active {
+      background: var(--blue-deep);
+      color: #FFFDF9;
+      border-color: var(--blue-deep);
+    }
+
+    .discussion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .student-card {
+      background: #FFFDF9;
+      border: 1.2px solid rgba(200, 161, 84, 0.55);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(92, 62, 46, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .student-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(200, 161, 84, 0.45);
+      padding-bottom: 8px;
+    }
+    .student-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .student-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+      border: 1px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .student-time { font-size: 0.78rem; color: var(--ink-soft); }
+
+    .q-block {
+      background: var(--ivory);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 14px;
+    }
+    .q-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+    .q-text {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    /* Resource Links */
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .resource-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFFDF9, #F6EFE2);
+      border: 1.2px solid rgba(200, 161, 84, 0.6);
+      color: var(--ink);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .resource-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+      border-color: var(--rose-deep);
+      color: var(--rose-deep);
+    }
+    .resource-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rose-light);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    /* Overview Grid & Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat-medallion {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #F7ECEE 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 0 0 4px #FFFDF9;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.2;
+    }
+    .stat-label { font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
+
+    .phase-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .phase-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, #FFFDF9 0%, #F5EFE4 100%);
+      border: 1.3px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .phase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-gold);
+      border-color: var(--rose-deep);
+    }
+    .phase-roman {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+    .phase-title { font-size: 1.08rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .phase-period { font-size: 0.8rem; color: var(--blue-deep); font-weight: 600; margin-bottom: 8px; }
+    .phase-desc { font-size: 0.88rem; color: var(--ink-soft); }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .theme-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #FFFDF9 0%, #F2F6F8 100%);
+      border: 1.2px solid rgba(82, 115, 135, 0.42);
+    }
+    .theme-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .theme-tag {
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--ink);
+      border: 1px solid rgba(200, 161, 84, 0.5);
+    }
+
+    /* Chronological Footer Stepper */
+    .unit-stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1.5px solid rgba(200, 161, 84, 0.4);
+    }
+    .step-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.3px solid var(--gold);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F4E8D0 100%);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #FFFDF9;
+      box-shadow: var(--shadow-gold);
+    }
+    .step-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .salon-footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 720px) {
+      .salon-header { padding: 26px 18px 22px; margin: 14px 12px; }
+      .salon-stage { padding: 20px 18px; }
+      .course-tab { min-width: calc(50% - 6px); }
+      .corner-ornament { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="salon-header">
+    <!-- Ornate Rococo SVG Corner Filigree -->
+    <svg class="corner-ornament corner-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 92 C8 40 40 8 92 8" stroke="#C8A154" stroke-width="2.2"/>
+      <path d="M16 74 C16 42 42 16 74 16" stroke="#D8A7AD" stroke-width="1.5"/>
+      <path d="M22 22 C36 12 46 28 34 38 C24 46 12 36 22 22 Z" fill="#F2E4C2" stroke="#C8A154" stroke-width="1.4"/>
+      <circle cx="28" cy="28" r="4" fill="#A9636E"/>
+      <path d="M46 14 C56 22 64 12 72 18" stroke="#C8A154" stroke-width="1.3"/>
+      <path d="M14 46 C22 56 12 64 18 72" stroke="#C8A154" stroke-width="1.3"/>
+    </svg>
+    <svg class="corner-ornament corner-tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 92 C8 40 40 8 92 8" stroke="#C8A154" stroke-width="2.2"/>
+      <path d="M16 74 C16 42 42 16 74 16" stroke="#D8A7AD" stroke-width="1.5"/>
+      <path d="M22 22 C36 12 46 28 34 38 C24 46 12 36 22 22 Z" fill="#F2E4C2" stroke="#C8A154" stroke-width="1.4"/>
+      <circle cx="28" cy="28" r="4" fill="#A9636E"/>
+    </svg>
+    <svg class="corner-ornament corner-bl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 92 C8 40 40 8 92 8" stroke="#C8A154" stroke-width="2.2"/>
+      <path d="M16 74 C16 42 42 16 74 16" stroke="#B7CFDC" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="4" fill="#527387"/>
+    </svg>
+    <svg class="corner-ornament corner-br" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 92 C8 40 40 8 92 8" stroke="#C8A154" stroke-width="2.2"/>
+      <path d="M16 74 C16 42 42 16 74 16" stroke="#B7CFDC" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="4" fill="#527387"/>
+    </svg>
+
+    <div class="eyebrow">Le Salon Académique • Rococo Chronological Archive</div>
+    <h1 class="salon-title">115-1 數學教育理論與實務（雙語）課程檔案沙龍</h1>
+    <p class="salon-subtitle">1151 NTUE Theory and Practice of Mathematics Education (Bilingual)</p>
+
+    <div class="flourish-divider">
+      <span style="color: var(--gold-deep); font-size: 1.15rem;">❧ ❖ ☙</span>
+    </div>
+
+    <div class="meta-badges">
+      <span class="meta-pill">🎓 授課教師：<strong>陳玟樺 教授</strong>（國北教大數資系）</span>
+      <span class="meta-pill">🌟 專題講者：<strong>許校紋 老師</strong>（SUPER 教師獎）</span>
+      <span class="meta-pill">📚 結構：<strong>11 區段・15 篇貼文・53 則深度討論</strong></span>
+      <span class="meta-pill">🔗 <a href="https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a" target="_blank" rel="noopener">原始 Padlet 課程牆</a></span>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="search-box">
+        <input id="globalSearch" type="text" placeholder="搜尋關鍵字（如：反思抽象、雨水撲滿、AI、九章、陳姸安…）" autocomplete="off" />
+        <span class="search-icon">🔍</span>
+        <div id="searchDropdown" class="search-results-dropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="salon-container">
+    <!-- Level 1: Chronological Course Tabs -->
+    <nav class="timeline-nav-wrapper" aria-label="課程時間軸分頁">
+      <div class="phase-filter-bar">
+        <div class="phase-pills" id="phaseFilterBar">
+          <button class="phase-pill active" data-phase="all">✦ 全部時間序（11 單元）</button>
+          <button class="phase-pill" data-phase="phase-1">I. 政策與語言起點</button>
+          <button class="phase-pill" data-phase="phase-2">II. Cobb 理論五部曲</button>
+          <button class="phase-pill" data-phase="phase-3">III. 本土實務四大支柱</button>
+          <button class="phase-pill" data-phase="phase-4">IV. 12/8 AI 實踐講座</button>
+        </div>
+        <span style="font-size: 0.8rem; color: var(--ink-soft);">點選課程分頁 → 內部再依各核心重點分頁瀏覽</span>
+      </div>
+      <div class="course-tabs-scroll" id="courseTabsBar"></div>
+    </nav>
+
+    <!-- Main Content Stage -->
+    <section class="salon-stage" id="salonStage" aria-live="polite"></section>
+  </main>
+
+  <footer class="salon-footer">
+    ❦ 本洛可可互動式課程檔案依據國立臺北教育大學 115-1 學期《Theory and Practice of Mathematics Education (Bilingual)》Padlet 完整內容依時間序編排 ❦
+  </footer>
+
+  <script>
+    const COURSE_DATA = {"meta": {"title_en": "1151 NTUE Theory and Practice of Mathematics Education (Bilingual)", "title_zh": "115-1 國立臺北教育大學｜數學教育理論與實務（雙語）", "instructor": "陳玟樺 教授（國立臺北教育大學 數學暨資訊教育學系）", "guest_lecturer": "許校紋 老師（SUPER 教師獎｜臺中市梧棲國中）", "padlet_url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a", "participants": ["潘家宏", "吳哲維", "陳姸安", "許珮穎"], "stats": {"sections": 11, "posts": 15, "comments": 53, "phases": 4}, "phases": [{"id": "phase-1", "roman": "I", "name": "政策與語言起點", "subtitle": "雙語數學教育的政策爭議與認知負荷", "period": "區段 1（學期初）", "unit_ids": ["unit-0"]}, {"id": "phase-2", "roman": "II", "name": "理論根基深化", "subtitle": "Cobb (1994) 建構主義與社會文化論五部曲", "period": "區段 2 ～ 區段 6", "unit_ids": ["unit-1a", "unit-1b", "unit-1c", "unit-1d", "unit-1e"]}, {"id": "phase-3", "roman": "III", "name": "本土實務四大支柱", "subtitle": "課程設計・教學策略・素養評量・科技融入", "period": "11/3 ～ 11/24（12/1）", "unit_ids": ["unit-3", "unit-4", "unit-5", "unit-6"]}, {"id": "phase-4", "roman": "IV", "name": "前瞻實踐高潮", "subtitle": "AI 協作下的數學教學設計與教師實踐", "period": "12/8 Guest Lecture", "unit_ids": ["unit-7"]}], "cross_themes": [{"title": "表面程序操作 vs. 真正概念理解", "icon": "⚖️", "summary": "貫穿全學期最核心的張力：從 Cobb 的反思抽象（reflective abstraction）與「視同共享（taken-as-shared）」、約分視覺消除迷思 `(9x-3)/3`，到《九章算術》先解題後理解、素養題的直觀推論陷阱，再到 ARES 系統語意相似度判斷與 AI 拍照解題時代的作業效度，師生反覆追問「如何辨別學生是真的懂了，還是只是套規則或等提示？」", "units": ["區段 3", "區段 4", "11/3", "11/17", "11/24", "12/8"]}, {"title": "語言、文化工具與認知負荷的拉扯", "icon": "🌐", "summary": "從雙語數學教學的三重語言切換與分數語法逆轉（三分之二 vs. two thirds）、Oksapmin 部落身體計數與新加坡手指乘法對比臺灣九九乘法表，到華語「一字一音、內建十進制」優勢與特例（二/兩、十二、一百零五），深刻展現語言與文化載體如何同時既是數學思維的「眼」，也可能成為學習門檻。", "units": ["區段 1", "區段 4", "11/3"]}, {"title": "課室差異化、公平性與學習 M 型化", "icon": "🎭", "summary": "無論是雙語能力分班的標籤風險、小組討論中的「店主 vs. 村民」參與落差、丙班高成就者主導發言、素養試題對不同生活經驗與自然科先備知識（如降雨量）的公平性挑戰、低閱讀能力者的「忽視型」行為，或國中小 AI 實作課的打字與閱讀落差，均指向教師如何透過鷹架與防呆機制照顧每位學習者。", "units": ["區段 1", "區段 4", "11/10", "11/17", "11/24", "12/8"]}, {"title": "教師專業角色、倫理抉擇與 AI 協作轉型", "icon": "✨", "summary": "從雙語師資的跨領域衝突、Nicholls 的教育倫理兩難（啟發理解 vs. 升學分數）、專家教師「救援者」的介入界線與 5E 模板彈性，演進至 AI 時代教師與教程生的核心能力重塑——判斷何時引入 AI、何時堅持操作探索，甚至將 AI 的計算幻覺轉化為培養學生數學批判與論證的契機。", "units": ["區段 1", "區段 5", "11/10", "12/8"]}]}, "units": [{"id": "unit-0", "order": 1, "section_label": "區段 1", "date_label": "學期初（單元 0）", "phase_id": "phase-1", "short_title": "雙語數學政策與爭議", "full_title": "0. 小學數學教育學者對雙語教育課程政策與數學雙語教學之觀點", "english_title": "Chen, W.-H. (2025). Perspectives of Elementary Mathematics Education Scholars on Controversies Surrounding Bilingual Education Curriculum Policy Development and Bilingual Mathematics Instruction. Bulletin of Educational Research, 71(1), 41-84.", "presenter": "全體導讀（陳玟樺教授論文）", "posts_count": 2, "comments_count": 8, "overview": "本單元為全學期課程起點，透過陳玟樺教授（2025）發表於《教育研究集刊》第 71 卷第 1 期之實徵研究，探討臺灣小學數學教育學者對 2030 雙語政策與數學雙語教學之核心爭議。同時，老師亦透過第二篇貼文確立本課程的「學術提問規範」：所有提問皆須立基於具體閱讀段落並標註頁碼，以確保討論聚焦且具文本實證基礎。", "key_focuses": [{"tab_title": "概念啟發 vs. 認知負荷", "headline": "英語作為擴展視野的「眼」，抑或三重語言切換的負擔？", "summary": "英文詞源（如 equal/equality/inequality、even/get even、odd/oddity）能提供中文翻譯不易直觀呈現的詞族與文化隱喻；然而腦神經與認知實徵研究顯示，學生在母語、第二語言與數學符號間三重切換，會提高認知成本、降低運算速度與準確性。", "highlights": ["分數語法與符號逆轉衝突：中文「三分之二」（先分母後分子，整體到部分）vs. 英文「two thirds」（先分子後分母，數 2 個 1/3）。", "核心提問：如何透過評量設計辨識「跨語言視角啟發」與「初學認知超載」之間的臨界點？"]}, {"tab_title": "數學教育主體性", "headline": "拒絕讓數學課淪為英語口語練習場", "summary": "引用臺大高研院高峰論壇陳秋蘭教授之反思：若 2030 政策初衷是提升英語力，應強化英語教育而非要求學科教師犧牲專業時數。數學教育界須向政策端、家長與學生清楚論述「數學教育主體性」（p.74）。", "highlights": ["當數學專業精確性與英文表達自然性衝突時，應以何者為優先？跨領域教師無共識時由誰判斷？（p.65–66）", "當學生認為中文學數學更有效率，政策目標與學生意願之間如何取得平衡？（p.57–59）"]}, {"tab_title": "政策推動、師資與分班公平", "headline": "全國統一 vs. 差異化推動，以及雙語師資與分班標籤化", "summary": "討論政府推動雙語教育應採全國一致標準或依地區、程度與學科特性分階段差異化；同時反思「術業有專攻」下雙語教師稀缺的誘因機制，以及依英語能力分班可能衍生的標籤化與資源落差。", "highlights": ["全國統一資源配置 vs. 區域/學科差異化分階段推動之優缺點（p.73–74）。", "如何協助學科教師克服障礙投入雙語專業發展（p.65–66）。", "英語班與中文班分流如何避免貼標籤與期待落差（p.71）。"]}, {"tab_title": "課堂學術提問規範", "headline": "立基於文本脈絡與頁碼標註的討論文化", "summary": "陳玟樺老師於本區段第二篇貼文提醒學生（Billy），提問時務必附上對應頁碼與段落，使全班討論能緊扣原文證據、聚焦深入。此規範成為後續全學期各單元高品質討論的重要基石。", "highlights": ["教師原文提醒：\"I hope everyone can raise questions based on a specific passage you've read and include the page number.\"", "潘家宏與吳哲維隨即補上頁碼，展現高度學術自律。"]}], "discussions": [{"student": "潘家宏", "time": "3 個月前", "questions": [{"label": "問題一（p.49, p.75）", "text": "以英文詞源（equal/equality/inequality、even/odd）肯定英語作為擴展數學視野的「眼」（p.75），但也指出母語、外語、數學語言三重切換的認知負荷（p.49）。聚焦分數讀法「三分之二」與「two thirds」的語法順序與符號位置逆轉衝突：此現象在初學階段究竟是負擔還是助益？實務上可用哪些評量方法辨識兩者的臨界點？"}, {"label": "問題二（p.74｜引臺大高研院論壇）", "text": "引用陳秋蘭教授於高峰論壇之提問（若初衷為提升英語力，是否需學科老師跳進來？），探討當社會期待偏向提升英語力時，數學教育界應如何向政策端、家長與學生論述「數學教育主體性」，確保不以犧牲數學概念探究為代價？"}]}, {"student": "吳哲維", "time": "3 個月前", "questions": [{"label": "問題一（p.57–58）", "text": "若學生因英語能力較弱而對數學失去信心甚至排斥反彈，應視為雙語教育的正常適應過程，還是代表政策需要重新調整？"}, {"label": "問題二（p.58–59）", "text": "當學生認為用中文學數學更有效率，而政策卻希望增加英文使用時，在教育政策與學生學習意願之間應如何取捨或平衡？"}]}, {"student": "陳姸安", "time": "3 個月前", "questions": [{"label": "問題一（p.73–74）", "text": "推動數學雙語教育應採取「全國統一」的政策與資源配置，或依地區、學生程度及學科特性採取差異化、分階段推動？兩者各有何優缺點？"}, {"label": "問題二（p.65–66）", "text": "「術業有專攻」之下，適合走雙語教育的教師是否寥寥無幾？可用什麼方式吸引教師克服障礙、提升另一面向能力投入雙語教學？"}]}, {"student": "許珮穎", "time": "3 個月前", "questions": [{"label": "問題一（p.65–66）", "text": "當數學專業與英文表達出現衝突時，應以數學概念精確性優先，還是英文使用自然正確優先？若兩領域教師無法達成共識，應由誰做最終判斷？"}, {"label": "問題二（p.71）", "text": "依學生英語能力選擇英文班或中文班雖可照顧差異，是否會造成「英文好／不好」的標籤效應及資源期待落差？若採分班應如何避免？"}]}], "teacher_notes": ["陳玟樺老師（貼文 2）：提醒提問須依據特定閱讀段落並標註頁碼，以維持課堂討論焦點並方便同儕對照。"], "resources": [{"label": "Chen (2025) 論文 PDF（Padlet 展開檢視）", "url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a/wish/XGyBQbYkmyN9aL6K"}, {"label": "臺大高研院高峰論壇：預知平庸與貧乏：反思「雙語國家」政策（YouTube）", "url": "https://www.youtube.com/watch?v=JZH46OEaOZ4"}]}, {"id": "unit-1a", "order": 2, "section_label": "區段 2", "date_label": "理論篇（Part A）", "phase_id": "phase-2", "short_title": "心智在哪裡？Part A", "full_title": "1. Cobb, P. (1994). Where is the mind? — Part A", "english_title": "Cobb, P. (1994). Where Is the Mind? Constructivist and Sociocultural Perspectives on Mathematical Development. Educational Researcher, 23(7), 13-20.", "presenter": "潘家宏（導讀與參考資料整理）", "posts_count": 1, "comments_count": 7, "overview": "正式進入數學教育經典理論文本 Paul Cobb (1994)《Where is the mind?》。Part A 展開「建構主義（Constructivist）」與「社會文化論（Sociocultural）」兩大典範的對話：心智究竟位於個體頭腦的認知重組中，還是存在於社會互動與文化實踐裡？", "key_focuses": [{"tab_title": "個人建構 vs. 社會文化", "headline": "兩種視角如何詮釋學生的數學理解與互動？", "summary": "建構主義強調學生主動建構知識（可能與教師預期不同）；社會文化論則強調參與數學社群與文化規範。當學生透過與同學討論、模仿解題而學會概念時，這究竟是個人認知建構，還是社會互動的結果？", "highlights": ["當個人理解與既有數學規範不同時，教師該尊重個人建構或引導融入文化？（p.13）", "若學生主動建構出「錯誤概念」，教師應在何時介入修正而不扼殺主動性？（p.13）"]}, {"tab_title": "教室微文化與工具定位", "headline": "AI 數位工具的理論屬性與「相互挪用」", "summary": "同一種學習工具在不同理論下有截然不同的意義。當代數位與 AI 工具究竟是表達個人數學思維的手段，還是承載傳統數學文化的載體？而當班級發展出獨特但非標準的「教室微文化」時，教師應保護自主規範抑或介入進行「相互挪用（Mutual appropriation）」？", "highlights": ["數位／AI 輔助工具在建構主義與社會文化論中的雙重定位。", "班級「教室微文化」與大社會「正規數學實踐」衝突時的教師角色。"]}, {"tab_title": "社群同質性與個別差異", "headline": "為何社會文化觀點較少分析個體思考差異？", "summary": "許珮穎敏銳指出 p.15 的理論張力：社會文化觀點傾向強調社群成員的同質性與共同實踐，即使處於同一社群，每個人的理解仍可能不同，為何該觀點選擇較少關注個別差異？", "highlights": ["聚焦焦點（前景 vs. 背景）的理論選擇差異。", "為後續 Part B、Part D 的互補論與務實主義埋下伏筆。"]}], "discussions": [{"student": "陳姸安", "time": "3 個月前", "questions": [{"label": "問題一（p.13 第 2 段）", "text": "若學生的個人理解與教師強調的數學知識或規範不同，教師應優先尊重個人建構，還是引導融入既有數學文化？兩者如何取得平衡？"}, {"label": "問題二（p.14 第 3–4 段）", "text": "學生透過與同學討論、模仿解題方式而學會數學概念，應視為個人認知建構還是社會互動學習？教師在其中可扮演什麼角色？"}]}, {"student": "吳哲維", "time": "3 個月前", "questions": [{"label": "問題一（原文粉色框）", "text": "在數位學習工具（如 AI 輔助工具）普及的今日，這些科技工具應被視為學生表達個人數學思維的手段，還是承載傳統數學文化的載體？"}, {"label": "問題二（原文橘色框）", "text": "當班級自行發展出的「教室微文化」與大社會認可的「正規數學實踐」不一致時，教師應優先保護班級自主協商規範，還是主動介入進行「相互挪用（Mutual appropriation）」？"}]}, {"student": "許珮穎", "time": "3 個月前", "questions": [{"label": "問題一（p.13 第 1 段）", "text": "若學生主動建構出的數學概念是錯誤的，教師應在什麼時候介入修正？介入是否可能影響學生主動建構知識的過程？"}, {"label": "問題二（p.15 黃底段落）", "text": "即使處於相同社群，每個人的理解仍可能不同，為什麼社會文化觀點會選擇較少關注這些個別差異？"}]}], "teacher_notes": ["陳玟樺老師：感謝潘家宏提前整理並分享報告大綱、投影片與參考資料（\"Thanks for your references. See you soon.\"）。"], "resources": [{"label": "Cobb (1994) 原文 PDF（Padlet 展開檢視）", "url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a/wish/E1P8aXbkEYpeZwA9"}, {"label": "潘家宏 Part A 報告投影片與參考資料夾（Google Drive）", "url": "https://drive.google.com/drive/folders/13C0UfCkqkvVIsCvAurTIcs875Tr7emQK?usp=drive_link"}, {"label": "吳哲維 Part A 原文問題標註（Google Drive）", "url": "https://drive.google.com/file/d/11pXQ1GSGyEC83mZg2C1QV9LlgjH-pmz-/view?usp=sharing"}]}, {"id": "unit-1b", "order": 3, "section_label": "區段 3", "date_label": "理論篇（Part B）", "phase_id": "phase-2", "short_title": "反思抽象與挪用 Part B", "full_title": "1. Cobb, P. (1994). Where is the mind? — Part B", "english_title": "Reflective Abstraction, Appropriation, Taken-as-Shared & Teacher's Pedagogical Analysis", "presenter": "許珮穎（導讀）＋ 陳玟樺老師專文深度解析", "posts_count": 2, "comments_count": 6, "overview": "Part B 深入剖析皮亞傑／馮·格拉塞斯菲爾德的「同化、調適、反思抽象（reflective abstraction）」與 Rogoff 的「挪用（appropriation）」及 Cobb 的「視同共享（taken-as-shared）」。本區段亦包含陳玟樺老師針對學生約分迷思所撰寫的深度專文與數學等式圖解。", "key_focuses": [{"tab_title": "反思抽象 vs. 表面挪用", "headline": "如何區辨「真正想通」與「視覺消除遊戲」？", "summary": "Rogoff 指出每個個體對共享理解的「挪用」皆反映其獨特投入，Cobb 稱全班共識僅是「視同共享（taken-as-shared）」。例如國中生將 `(9x - 3) / 3` 直接劃掉 3 變成 `9x - 1`，就是成功「挪用」了表面視覺消除步驟，卻未達成真正的反思抽象。", "highlights": ["通分 `1/2 + 1/3 = 5/6` 在紙筆測驗中可能只是「應付考試的魔術規則」，難以測出真實理解（p.16）。", "教師引入分數符號時，須置於學生等分活動脈絡中，透過反思抽離予以實體化（reification）（p.17）。"]}, {"tab_title": "陳玟樺老師專文回應", "headline": "從追問「答案多少」轉向辨認結構與檢驗理由", "summary": "陳老師以算式 `(A - B) / c = A / c - B / c (c ≠ 0)` 具體詮釋反思抽象：學生須在「等分整體」「分配除法到每一項」「提出共同因子」等行動後，回頭辨認其共同依據的關係。課堂上值得改變的不只是題目，更包括「教師如何認可一個答案」。", "highlights": ["核心數學關係圖示：(A - B) / c = A / c - B / c（c ≠ 0）。", "關鍵追問三連擊：「你改寫了哪個整體？」「這一步為什麼等值？」「換一個 x 還成立嗎？」", "提醒：不能只從教師示範了什麼，就推定學生學到了什麼。"]}, {"tab_title": "內化、參與判準與調適失敗", "headline": "理論操作化與雙重視角的課堂整合", "summary": "同學針對理論邊界提出尖銳反思：木槌例子中若反覆「調適失敗」如何解釋？「真正參與文化實踐」的觀察判準何在？若兒童本就在社會活動中主動參與，是否還需假設「由外而內的內化」？教師又該如何同時兼顧個人建構與社會互動？", "highlights": ["吳哲維：同化／調適失敗的理論定位，以及「真實參與」在課堂研究中的操作化難題。", "陳姸安：Rogoff 對「內化」隱喻的質疑（p.15），以及建構與社會文化互補的課堂實踐策略（p.16–17）。"]}], "discussions": [{"student": "吳哲維", "time": "2 個月前", "questions": [{"label": "問題一（原文紅色框）", "text": "木槌例子中，若那個人反覆嘗試都「調適失敗」，始終無法將木槌重新理解成別的東西，這種無法理解的狀態在建構主義理論中如何解釋？"}, {"label": "問題二（原文橘色框）", "text": "「參與文化實踐」要如何訂定明確標準以判斷學生是否「真的參與」？這是否會使理論在課堂分析上難以操作？"}]}, {"student": "潘家宏", "time": "2 個月前", "questions": [{"label": "問題一（p.16 左下）", "text": "在 Rogoff 的 appropriation 與 Cobb 的 taken-as-shared 框架下，教學現場如何分辨學生是真的完成 reflective abstraction，還是僅說出符合期待的標準答案（如把通分當變魔術規則）？"}, {"label": "問題二（p.17 左上）", "text": "國中生化簡 `(9x-3)/3` 時直接劃掉 3 得到 `9x-1`，屬於不符合預期的「錯誤挪用」。教師在傳遞「約分」工具時，應如何在教學上著墨以避免錯誤挪用扼殺反思抽象？"}]}, {"student": "陳姸安", "time": "2 個月前", "questions": [{"label": "問題一（p.15 中後段）", "text": "Rogoff 認為兒童原本就是社會活動的主動參與者，不需假設「由外而內的內化」。我們還需要使用「內化」來解釋學習嗎？為什麼？"}, {"label": "問題二（p.16 末–p.17 上）", "text": "既然建構主義與社會文化觀點互補而非排斥，實際數學課堂中教師可用哪些教學策略同時兼顧「個人主動建構」與「社會互動文化實踐」？"}]}], "teacher_notes": ["陳玟樺老師（貼文 2 完整解析）：反思抽象是在「等分整體」「把除法分配到每一項」「提出共同因子」等行動後，回頭辨認共同關係並於新題目自行判斷（附等式圖 `(A - B) / c = A / c - B / c (c ≠ 0)`）。若教師只問「答案多少」，表面劃掉的做法易獲成功；若固定追問「你改寫了哪個整體？這一步為什麼等值？換一個 x 還成立嗎？」，學生便會轉向辨認結構與檢驗理由。"], "resources": [{"label": "許珮穎 Part B 導讀簡報／文件（Google Drive）", "url": "https://drive.google.com/file/d/1bAxYaAqa4DmDUpQ3lmziWgX7BAsQZbAB/view?usp=sharing"}, {"label": "吳哲維 Part B 原文問題標註（Google Drive）", "url": "https://drive.google.com/file/d/1ppK8WyxJhtPxqfytSgpGNGpAR4gsYoid/view?usp=drive_link"}, {"label": "陳玟樺老師算式圖示附件（Padlet 展開檢視）", "url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a/wish/zV61Q6n7Rx3BQO98"}]}, {"id": "unit-1c", "order": 4, "section_label": "區段 4", "date_label": "理論篇（Part C）", "phase_id": "phase-2", "short_title": "文化實踐與規範 Part C", "full_title": "1. Cobb, P. (1994). Where is the mind? — Part C", "english_title": "Saxe's Oksapmin Study, Cultural Forms, Authenticity & Normativity", "presenter": "陳姸安（導讀）", "posts_count": 1, "comments_count": 7, "overview": "Part C 透過 Saxe 對巴布亞紐幾內亞 Oksapmin 部落接觸西方貨幣與雜貨店後，本土身體計數系統演化出高階 halved-body strategy 的經典研究，深入探討「文化實踐參與深度」、「真實問題情境」、「文化工具衝突」與「高度規範性下的建構自主權」。", "key_focuses": [{"tab_title": "參與深度與課室 M 型化", "headline": "小組討論中的「雜貨店店主」與「一般村民」", "summary": "Saxe 發現唯有承擔日常算帳責任的雜貨店店主能掌握高階 halved-body strategy，一般村民則停滯於初階層級。對應課堂合作學習，強勢外向者成為「店主」，內向者淪為被動放空的「村民」，可能加劇數學學習 M 型化。", "highlights": ["除隨機抽點外，教師如何設計參與機制避免合作學習成為少數人的舞台？（p.17）", "參與經驗多（如常幫家人買東西找錢）是否等同於真正理解位值與退位概念？情境熟練與概念理解如何區辨？（p.17）"]}, {"tab_title": "真實情境 vs. 空洞應用題", "headline": "當「浴缸同時注水放水」脫離真實文化需求", "summary": "Oksapmin 部落是在出現商業交易需求後，加減運算才具備真實實踐意義。反觀教科書充斥「買 35 顆西瓜」「浴缸同時注水放水」等脫離生活的題目，若學生感受不到真實需求，究竟能激發抽象思考，還是淪為空洞遊戲？", "highlights": ["真實文化需求如何驅動數學工具的演進與學習動機（p.17 左下）。", "對照後續 11/17「素養導向評量」對真實情境與假素養題的深度反思。"]}, {"tab_title": "文化工具衝突與規範性", "headline": "新加坡手指乘法 vs. 臺灣九九乘法表", "summary": "當新加坡轉學生習慣以手指推算 6–9 乘法，卻面對臺灣學校要求背誦九九乘法表這套「預先給定的外部文化形式」，教師如何在不破壞其既有數學邏輯下協助認知重組？此外，什麼規準能判定一種文化策略「比較成熟」？高度規範性下「主動建構」還有多少自主空間？", "highlights": ["策略「成熟度」的文化相對性 vs. 學校數學標準（吳哲維問題一）。", "原生文化工具與在地學校規範的順暢轉化策略（吳哲維問題二）。", "在高度規範性（highly normative, p.18）中反思建構主義的自主空間（許珮穎問題二）。"]}], "discussions": [{"student": "潘家宏", "time": "2 個月前", "questions": [{"label": "問題一（p.17 右第 3 段）", "text": "比擬雜貨店店主與一般村民：分組合作學習常讓強勢學生主導、內向學生關機，加劇 M 型化。除隨機抽點外，教師還有哪些方法避免此缺點？"}, {"label": "問題二（p.17 左下）", "text": "Oksapmin 是在雜貨店交易需求下才產生算術實踐；教科書中「浴缸注水放水」「買 35 顆西瓜」等脫離生活的假情境題，真能激發抽象思考嗎？"}]}, {"student": "許珮穎", "time": "2 個月前", "questions": [{"label": "問題一（p.17 右中）", "text": "參與數學活動次數多（如很會算買東西找零錢），是否直接等同於理解減法位值與退位？如何判斷「參與經驗」是否轉化為「數學理解」？"}, {"label": "問題二（p.18 左第 2 段）", "text": "Cobb 指出「什麼算問題、什麼算合理解法」具有高度規範性。在高度規範之中，建構主義強調的「主動建構」還有多大的自主空間？"}]}, {"student": "吳哲維", "time": "2 個月前", "questions": [{"label": "問題一（原文橘色框）", "text": "我們應用什麼規準判斷一種數學策略「比較成熟」？若某策略在當地文化極有效但在學校數學不常見，算成熟或不成熟？"}, {"label": "問題二（原文紅色框）", "text": "新加坡學生習慣以手指推算 6–9 乘法，來臺後面對九九乘法表這項外部文化規範，教師應如何引導其在不破壞既有邏輯下完成認知重組？"}]}], "teacher_notes": ["陳玟樺老師：高度肯定全班提問品質的顯著進步（\"Dear all, great progress on your questions! Keep it up, and see you tomorrow.\"）。"], "resources": [{"label": "陳姸安 Part C 導讀資料（Google Drive）", "url": "https://drive.google.com/file/d/1v3silcLXEWQ-v3Ag3nsl5k_wpUtKQQe_/view?usp=sharing"}, {"label": "吳哲維 Part C 原文問題標註（Google Drive）", "url": "https://drive.google.com/file/d/19YYKcMdywTduwR7mco6hYuPNY8i2faPt/view?usp=drive_link"}]}, {"id": "unit-1d", "order": 5, "section_label": "區段 5", "date_label": "理論篇（Part D）", "phase_id": "phase-2", "short_title": "務實取捨與倫理 Part D", "full_title": "1. Cobb, P. (1994). Where is the mind? — Part D", "english_title": "Pragmatic Approach, Theoretical Trade-offs & Moral/Ethical Dimensions", "presenter": "吳哲維（導讀）", "posts_count": 1, "comments_count": 6, "overview": "Part D 邁向 Cobb (1994) 的哲學核心——務實主義（Pragmatic Approach）與教育倫理。Cobb 主張不應無止盡爭論哪套理論絕對正確，而應依研究問題與實務目的選擇最具解釋力的視角，並誠實交代背後的價值信念與道德責任。", "key_focuses": [{"tab_title": "務實主義與刻意盲點", "headline": "單一理論的取捨辯護 vs. 雙理論整合", "summary": "任何理論視角皆伴隨「刻意的盲點」：社會文化研究者須說明為何暫不聚焦個別認知；建構主義者亦須說明為何暫限縮於教室內。當兩種理論皆能解釋同一學習現象（如小組討論後突然懂了），研究者該如何選擇或雙軌並用？", "highlights": ["潘家宏：論文寫作中如何有說服力地論述「暫時忽視另一視角」的合理性（p.19 左第 2 段）。", "許珮穎：雙理論皆適用時的選擇規準，以及同時採用的可行性（p.18 右第 2 段）。"]}, {"tab_title": "教育「進步」的道德倫理", "headline": "啟發思維 vs. 升學考試的權力不對等", "summary": "Nicholls (1989) 指出「何謂教育進步」本質上是價值與道德議題。教師選擇啟發公式推導或背誦公式應試，前者可能讓弱勢生在升學受挫，後者則剝奪啟發權利，而承擔後果的永遠是權力弱勢的學生。", "highlights": ["臺灣數學教育體制與課綱對教師教學抉擇的道德倫理責任，是否有實質規範？（p.19 左第 1 段）", "教師享有榜單紅利或理念自我實現，學生卻承擔成敗後果的倫理反思。"]}, {"tab_title": "正確答案 vs. 合理思考", "headline": "評價標準與「探究 vs. 直接教學」兩難", "summary": "Voigt (1992) 重視透過合理思考得解，但 Cobb 亦承認某些情境下快速正確答案至關重要。面對「快速答對卻說不出理由」與「思路清晰卻計算失誤」兩位學生，教師如何評價？又如何依情境在探究式教學與直接教學間抉擇？", "highlights": ["陳姸安 & 許珮穎共同關注：何謂「好的數學學習」是否隨教育目標而異？（p.19 第 1 段）", "探究式教學 vs. 直接提供解法的現場判斷依據（p.19 第 3 段）。"]}], "discussions": [{"student": "潘家宏", "time": "2 個月前", "questions": [{"label": "問題一（p.19 左第 2 段）", "text": "任何理論視角皆伴隨「刻意的盲點」，研究者撰寫論文時應如何論述「暫時忽視另一視角」的理由，才能獲得學術讀者信服？"}, {"label": "問題二（p.19 左第 1 段｜Nicholls, 1989）", "text": "教師選擇「啟發理解」或「升學背公式」皆具道德風險且師生權力不對等。臺灣數學教育與課綱對此類道德倫理責任是否有實質規範？背後原因為何？"}]}, {"student": "陳姸安", "time": "2 個月前", "questions": [{"label": "問題一（p.19 第 1 段）", "text": "一位學生快速得正確答案但無法說明理由；另一位答案錯誤卻能清楚表達思考過程，教師應如何評價兩者的學習表現？"}, {"label": "問題二（p.19 第 3 段）", "text": "面對「讓學生探索」與「直接提供解法」的兩難，教師應如何依據學生狀況、課程內容與當下情境選擇探究式教學或直接教學？"}]}, {"student": "許珮穎", "time": "2 個月前", "questions": [{"label": "問題一（p.18 右第 2 段）", "text": "當建構主義與社會文化論都能合理解釋「小組討論後突然會解題」的現象，應依何規準判斷何者更適合？抑或同時採用兩者？"}, {"label": "問題二（p.19 左第 1 段｜Voigt, 1992）", "text": "當教育目標不同時，如何評判「快用公式答對」與「合理思路但算錯」兩位學生？「好的數學學習」是否隨目標改變？"}]}], "teacher_notes": ["本單元由吳哲維導讀並提供報告投影片，完成 Cobb (1994) 核心論證之批判性對話。"], "resources": [{"label": "吳哲維 Part D 報告投影片（實際連結）", "url": "https://drive.google.com/file/d/1N2p3LMu1PoAgQIlDKRwaHqwu8wIic9H1/view?usp=sharing"}, {"label": "吳哲維 Part D 報告投影片（貼文顯示連結）", "url": "https://drive.google.com/file/d/1g_IRHBNXcFlwRVvvV-x9XsGkuskMcho5/view?usp=sharing"}]}, {"id": "unit-1e", "order": 6, "section_label": "區段 6", "date_label": "理論收束（Part E）", "phase_id": "phase-2", "short_title": "理論收束 Part E", "full_title": "1. Cobb, P. (1994). Where is the mind? — Part E", "english_title": "Transition from Theoretical Foundations to Local Practice Topics", "presenter": "課程架構預留區段", "posts_count": 1, "comments_count": 0, "overview": "區段 6 為《Where is the mind?》系列之第五分段（Part E）預留欄位，目前 Padlet 上僅有教師建立之主題卡片，尚無學生留言或附件。在整體學期時間軸中，此區段標誌著課程從前半學期的「西方數學教育經典理論根基（Cobb 1994）」正式收束，過渡至後半學期（11/3 起）的「臺灣本土實務四大支柱（課程、教學、評量、科技）」與「12/8 AI 教學實踐講座」。", "key_focuses": [{"tab_title": "區段狀態與定位", "headline": "承先啟後的學期中場分水嶺", "summary": "經完整檢視 Padlet 15 篇貼文確認，區段 6 包含 1 篇主題貼文、0 則留言與 0 份附件，係課程初期預先規劃之分區。實質討論已在 Part A–D 充分展開並於 11/3 順暢銜接至課程設計專題。", "highlights": ["前半學期（區段 1–5）：建立雙語政策批判視角與建構主義／社會文化論分析框架。", "後半學期（11/3–12/8）：將理論框架落地應用於課程設計、師培探究、素養評量、智慧家教與生成式 AI 課堂。"]}], "discussions": [], "teacher_notes": ["此區段目前無額外貼文、附件或留言，保留作為時間序完整記錄。"], "resources": []}, {"id": "unit-3", "order": 7, "section_label": "11/3", "date_label": "11/3（第 9 週）", "phase_id": "phase-3", "short_title": "數學課程設計", "full_title": "3. Curriculum Design in Mathematics Education", "english_title": "華語數詞優勢、《九章算術》傳統與國小分數課程設計之反思", "presenter": "陳姸安（導讀）", "posts_count": 1, "comments_count": 5, "overview": "進入後半學期實務四大支柱的第一站「課程設計」。透過本土期刊文獻，從印度—阿拉伯數碼的全球一致性、華語數詞的十進制優勢與特例、《九章算術》的演算法傳統，一路辯論至「是否應將分數四則運算精熟推遲至國中代數」的革新課程主張。", "key_focuses": [{"tab_title": "數碼方向與華語數詞", "headline": "華人「贏在起跑點」的背後：方向轉換與語音特例", "summary": "文獻主張印度—阿拉伯數碼以左側為高位具全球一致性，且華語「一字一音、內建十進制」使華人兒童易掌握唱數與九九乘法。然而同學也點出教學現場的隱藏障礙：直式加減乘由低位算向高位，除法與讀寫卻由高位開始；且「二/兩」「十二」「一百零五」皆非完全規則的一一對應。", "highlights": ["運算方向轉換（低位→高位 vs. 高位→低位）是否構成國小低年級學習困難？（p.67）", "華語數詞不規則處是否為位值讀寫錯誤來源？（p.70）", "語言優勢能否取代十進位積木教具？會唱數 1–100 不等於理解十位與個位關係（p.70–71）。"]}, {"tab_title": "九章算術：先解題或先理解？", "headline": "演算法累積信心 vs. 概念理解的比重拿捏", "summary": "作者指出《九章算術》較少解釋理由，建議低年級可先透過解題累積基礎與信心，高年級再引導進入主流數學文化。許珮穎質疑：若只會套用「長×寬」而不知其所以然，是否會養成機械套公式習慣？教師如何拿捏解題能力與概念理解的比重？", "highlights": ["回應本學期核心主軸：程序流暢度（procedural fluency）與概念理解（conceptual understanding）的順序與平衡（p.74）。"]}, {"tab_title": "推遲分數四則運算精熟", "headline": "國小聚焦均分、衰分與數感，國中再精熟運算？", "summary": "文獻提出大膽課程提案（p.80）：分數優點是真確、小數優點是易實踐；國小階段應透過「均分」與「衰分」建立分數存在感與比例前置經驗，至於複雜的分數四則運算精熟，實務上直到國中代數與微積分才真正需要，過早要求精熟易淪為不知為何而學的「純數學」。", "highlights": ["潘家宏提問：若將分數四則運算精熟推遲至國中代數、國小聚焦「值的數感」，在臺灣教育實務上有何優缺點與挑戰？"]}], "discussions": [{"student": "吳哲維", "time": "約 1 個月前", "questions": [{"label": "問題一（p.67 第 2 段）", "text": "讀寫數與除法直式從高位開始，但加、減、乘直式卻從低位往高位算。這種方向轉換在國小階段是否會成為學習困難處？"}, {"label": "問題二（p.70 第 1 段）", "text": "華語雖具十進制優勢，但仍有「二／兩」選用、「十二」與「一百一十二」、以及「一百零五」插零等不規則處，這些是否正是低年級位值讀寫的錯誤來源？"}]}, {"student": "許珮穎", "time": "約 1 個月前", "questions": [{"label": "問題一（p.70–71）", "text": "會數數不等於理解位值與數量概念。若因華語優勢而減少十進位積木等教具使用，會否反讓學生更難理解？語言與教具是否應互補搭配？"}, {"label": "問題二（p.74 末段）", "text": "《九章算術》式「先解題累積信心、高年級再重理解」的進路，是否會讓低年級習慣套公式（如長×寬）？教師如何拿捏解題能力與概念理解的比重？"}]}, {"student": "潘家宏", "time": "約 1 個月前", "questions": [{"label": "問題一（p.80）", "text": "作者提議國小只需透過均分與衰分建立分數存在感，分數四則運算不必急著在小學精熟，待國中代數與微積分再精熟。這項課程調整在實務上有哪些優缺點與挑戰？"}]}], "teacher_notes": ["本週由陳姸安分享華藝線上圖書館期刊文獻並主持討論，聚焦華語文化脈絡下的小學數學課程重構。"], "resources": [{"label": "陳姸安第 9 週報告文獻（華藝線上圖書館 Airiti Library）", "url": "https://www.airitilibrary.com/Article/Detail?DocID=P20140415004-N202510280002-00003"}]}, {"id": "unit-4", "order": 8, "section_label": "11/10", "date_label": "11/10", "phase_id": "phase-3", "short_title": "教學策略與師資培育", "full_title": "4. Instructional Strategies and Pedagogical Approaches", "english_title": "探究導向專業學習模式、專家教師救援角色與 5E 教學實作個案研究", "presenter": "許珮穎（導讀）", "posts_count": 1, "comments_count": 6, "overview": "本單元聚焦數學教學策略與師資專業發展，研讀一項在中部公立國中進行、為期兩年的個案研究：由一位數學專家教師與一位初任教師透過「課程修習、教學觀察、教學實作」三階段，在 5E 探究導向教學中協同成長。討論觸及師徒制界線、實習制度移植可行性與差異化班級經營。", "key_focuses": [{"tab_title": "專家「救援者」的介入界線", "headline": "即時救場解圍 vs. 放手讓新手經歷卡關反思", "summary": "研究建議專家教師於協同實作中擔任「救援者」，當初任教師卡住時接手示範（p.101）。潘家宏反思：若每次卡關都有人救場，新手是否會失去在台上臨場應變與深度反思的契機？專家究竟該何時出手？", "highlights": ["如何在「保護課堂流暢度與新手信心」與「保留臨場試錯與自我修復空間」之間劃出界線？"]}, {"tab_title": "5E 模板與個人教學風格", "headline": "結構帶來的安全感 vs. 過度依賴與模仿焦慮", "summary": "初任教師面對冷漠、秩序混亂或進度壓力易生自我懷疑（p.102）。5E 教學模板提供明確步驟與安全感，但過度依賴是否會限制面對突發狀況的彈性？（p.98）此外，觀課一年多卻仍無法像專家那樣「揮灑自如」，顯示新手不應只把專家當標準範本，而需建立自己的教學判斷。", "highlights": ["陳姸安：5E 固定結構的安全感 vs. 課室突發應變的彈性限制（p.98）。", "吳哲維：長期觀課模仿專家 vs. 及早發展個人教學風格與專業判斷（p.98）。"]}, {"tab_title": "制度推廣與丙班差異化探究", "headline": "兩年高強度個案如何落地半年實習？安靜班級如何探究？", "summary": "該研究投入兩年、四門研究所課程、每週兩次觀課與密集反思日誌（p.87），對照臺灣現行僅半年的教育實習與繁忙指導教師，推廣與擴論的可能性引發深刻質疑。同時，個案「丙班」學生傾向獨自思考、發言集中在少數高成就者（p.89），如何在這類班級推動全員參與的探究教學？", "highlights": ["潘家宏：兩年研究模式對現行半年實習制度的實質參考價值與轉化條件（p.87）。", "吳哲維：針對低互動、高成就主導的班級，如何設計分層提問與引導任務（p.89）。"]}], "discussions": [{"student": "潘家宏", "time": "約 1 個月前", "questions": [{"label": "問題一（p.101 右第 1 段）", "text": "專家教師擔任「救援者」在卡關時接手示範，會否讓新手失去臨場應變與反思機會？師徒協同教學應如何拿捏「即時支持」與「放手經歷挫折」的界線？"}, {"label": "問題二（封面、p.87）", "text": "個案投入長達兩年、修四門專題課並每週觀課兩次；對照臺灣半年教育實習與忙碌指導師，這套「探究導向專業學習模式」有多少推廣與擴論的實踐可能？"}]}, {"student": "陳姸安", "time": "約 1 個月前", "questions": [{"label": "問題一（p.102 第 2 段）", "text": "實習或初任教師面對學生冷漠、秩序混亂與進度壓力而自我懷疑時，探究導向專業學習模式（批判文獻、專家討論、演練反思）是否真能建構理論與實務並進的專業知能？"}, {"label": "問題二（p.98 第 5 段）", "text": "5E 模板為焦慮的新手提供安全感與步驟指南，但過度依賴固定結構是否反而限制了教師面對課室突發狀況的彈性應變？"}]}, {"student": "吳哲維", "time": "約 1 個月前", "questions": [{"label": "問題一（p.98 第 3 行）", "text": "初任教師觀課一年多仍無法像專家那樣「揮灑自如」。教師專業成長應以學習專家為起點，還是應更早依據自己班級建立個人教學風格與判斷？"}, {"label": "問題二（p.89 個案丙班）", "text": "丙班學生傾向獨自思考、發言集中於三四位高成就者。教師在任務設計與提問上，如何讓不同程度學生皆參與思考？是否需為低成就者設計額外引導任務？"}]}], "teacher_notes": ["本週由許珮穎導讀並分享簡報資料夾，並附有原文 PDF 供全班對照頁碼討論。"], "resources": [{"label": "探究導向專業學習個案研究 PDF（Padlet 展開檢視）", "url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a/wish/9kmlZV5kEz00QpgV"}, {"label": "許珮穎 11/10 報告簡報檔案夾（Google Drive）", "url": "https://drive.google.com/drive/folders/1xjvdp6RB1s5_G8KY-lFOnYhWAE80kGqP"}]}, {"id": "unit-5", "order": 9, "section_label": "11/17", "date_label": "11/17", "phase_id": "phase-3", "short_title": "數學素養評量分析", "full_title": "5. Assessment and Evaluation in Mathematics Education", "english_title": "國小六年級數學素養導向評量、跨領域情境公平性與直觀推論誤區", "presenter": "吳哲維（導讀）", "posts_count": 1, "comments_count": 7, "overview": "本單元聚焦「數學素養導向評量」，透過國小六年級五大情境題組（含「雨水撲滿」、「七巧板」、「視力檢查」等）之實徵作答分析，全班針對跨領域背景知識是否造成評量不公、真假素養題的界定、108 課綱錯誤類型演變，以及如何突破學生頑固的直觀推論誤區展開熱烈思辨。", "key_focuses": [{"tab_title": "「雨水撲滿」與評量公平性", "headline": "測的是數學素養，還是自然科先備知識？", "summary": "研究顯示學生在「社會與公共」「購物商業」表現較佳，而在「職業與科學」表現最差（p.97, p.99）。「雨水撲滿」一題中小數計算錯率僅 1.8%，卻有 20.9%（34 人）因不清楚自然科「降雨量即積水高度」而無法列式，未作答率高達近 20%（p.103）。", "highlights": ["三位同學一致追問：跨領域素養題應將他科背景知識鋪陳到何種程度，才不會讓數學能力佳但背景知識弱的學生交白卷？", "命題者如何在「情境真實性」與「評量公平性／認知負荷」之間拿捏平衡？"]}, {"tab_title": "真素養 vs. 假素養包裝", "headline": "有生活背景就等於素養？無生活情境就不算素養？", "summary": "許珮穎針對 p.91「真實情境與真實問題」提出雙重詰問：若題目僅披上生活外衣、本質仍只需套公式計算，算符合素養精神嗎？反之，若一道純數學題不具生活情境，卻要求高度推理、分析與解釋，難道就不算素養導向試題？", "highlights": ["直指素養命題的核心本質：關鍵在於「高階數學思維與問題解決」，而非表面文字情境的堆砌。"]}, {"tab_title": "直觀推論誤區與 108 課綱對照", "headline": "光「舉反例」夠嗎？如何突破頑固直覺與四大錯誤類型？", "summary": "在「七巧板」與「視力檢查」題組中，直觀推論錯誤達 11%（如「周長越長面積越大」「越方正面積越大」「近視過半即高於全國」）。潘家宏指出學生小考聽得懂反例，遇到複雜素養題仍退回直覺；陳姸安則對照九年一貫與 108 課綱，反思四大錯誤類型中何者已改善、何者仍是最大痛點。", "highlights": ["四大錯誤類型：概念不熟、直觀推論錯誤、單位轉換錯誤、計算過程錯誤（p.107–108）。", "教學突破：除舉反例外，須引導學生建立「面對複雜情境時的後設認知檢查策略」（p.106, p.108）。"]}], "discussions": [{"student": "許珮穎", "time": "15 天前", "questions": [{"label": "問題一（p.97, p.99 表 6）", "text": "學生在熟悉的商業公共情境表現佳、在職業科學情境差。素養題究竟在測數學能力還是受生活經驗影響？命題如何兼顧真實性與公平性？"}, {"label": "問題二（p.91）", "text": "僅加入生活背景但只需套公式的題目算素養題嗎？反之，無生活情境卻需推理分析解釋的題目，就不能被視為素養導向試題嗎？"}]}, {"student": "陳姸安", "time": "15 天前", "questions": [{"label": "問題一（p.97, p.103）", "text": "「雨水撲滿」結合四年級自然科「降雨量」導致學生卡關。跨領域素養題究竟在考數學素養，還是變相成為閱讀理解或先備知識門檻？"}, {"label": "問題二（p.107–108）", "text": "該研究受測於九年一貫時期。對照現今 108 課綱，四大錯誤類型（概念不熟、直觀推論、單位轉換、計算錯誤）哪一類最可能已改善？哪一類仍是最難突破的痛點？"}]}, {"student": "潘家宏", "time": "14 天前", "questions": [{"label": "問題一（p.99 表 6, p.103）", "text": "「雨水撲滿」小數計算錯率僅 1.8%，卻有 20.9% 因不知降雨量即高度而無法列式、空白率近 20%。跨領域命題的他科知識應鋪陳到何種程度才屬恰當評量？"}, {"label": "問題二（p.106, p.108）", "text": "直觀推論錯誤達 11%（如周長越長面積越大）。學生小考懂反例，進複雜素養題仍退回直覺，單靠「舉反例」足夠嗎？還需建立何種思考與檢查策略？"}]}], "teacher_notes": ["本週由吳哲維導讀，提供華藝文獻與 Canva 精美簡報，開啟對素養評量效度與跨領域公平性的深度對話。"], "resources": [{"label": "吳哲維 11/17 報告文獻（華藝線上圖書館 Airiti Library）", "url": "https://www.airitilibrary.com/Article/Detail/P20140415004-202210-202211020004-202211020004-87-111"}, {"label": "吳哲維 11/17 報告簡報（Canva）", "url": "https://canva.link/n833oa2le4ci1jo"}]}, {"id": "unit-6", "order": 10, "section_label": "11/24", "date_label": "11/24（12/1 報告）", "phase_id": "phase-3", "short_title": "科技融入與智慧家教", "full_title": "6. Technology Integration in Mathematics Education", "english_title": "ARES 智慧型家教系統、語意回饋機制與低閱讀能力者之認知組型分析", "presenter": "潘家宏（導讀｜12/1 報告）", "posts_count": 1, "comments_count": 9, "overview": "本單元為學生專題導讀壓軸場（原列 11/24 區段，實際由潘家宏於 12/1 報告），研讀 ARES 智慧型家教系統之閱讀策略、認知路徑、語意相似度判定與認知組型分析研究，並延伸結合數學文字題教學、放聲思考鷹架與 arXiv 前瞻文獻。", "key_focuses": [{"tab_title": "降階提示與語意誤判風險", "headline": "過度鷹架是否養成依賴？演算法真能看懂理解嗎？", "summary": "ARES 系統在學生答錯時逐步降階（開放問答→填空→選擇→是非→給答案，p.203–207），並以語意空間相似度判讀答案（p.202–203）。許珮穎指出兩大風險：長期依賴提示恐削弱獨立思考；而語意相似度可能誤放「詞彙相近但未理解」者，或誤殺「觀念正確但表達不同」者。", "highlights": ["如何在適性化系統回饋與培養自主解題能力之間取得平衡？", "教師如何校準系統判定結果與學生真實概念理解的一致性？"]}, {"tab_title": "低閱讀能力與「忽視型」文字題", "headline": "破解「見數字就直接加減乘除」的閱讀逃避慣性", "summary": "研究發現低閱讀能力者常產出與文本無關的淺層個人經驗推論（p.220），且「忽視型」人數較多（p.221）。延伸至數學應用題，弱閱讀學生往往直接忽略題意與引導提示，看到數字就盲目運算，或過度依賴個人經驗而忽略數量關係。", "highlights": ["陳姸安：如何運用前導組織、精熟練習、同儕合作與動機策略，打破低閱讀者的逃避慣性（p.221）。", "吳哲維：如何同步提升讀題理解與數量關係分析，使生活經驗成為助力而非阻力（p.220）。"]}, {"tab_title": "放聲思考與認知組型差異化", "headline": "將一對一智慧鷹架轉化為 30 人常態課堂的學習單", "summary": "一般課堂 25–30 人無法像系統般一對一降階提問。陳姸安追問如何將教師腦中隱性的「放聲思考（think-aloud）」具體設計進學習單提示欄（p.205–207）；吳哲維則延伸至分數、比例、函數等連貫數學概念，思考如何依據「認知組型分析」在課綱進度下進行差異化順序調整（p.221）。", "highlights": ["連結至下週 12/8 許校紋老師的 AI 實踐講座：從傳統智慧家教系統（ITS）邁向生成式 AI 協作課堂。"]}], "discussions": [{"student": "許珮穎", "time": "8 天前", "questions": [{"label": "問題一（p.203–204, p.207）", "text": "系統逐步降階（開放→填空→選擇→是非→答案）雖能協助答對，是否會讓學生養成「等待提示」的習慣，反而降低獨立思考與自主解決問題能力？"}, {"label": "問題二（p.202–203）", "text": "系統以語意相似度評分，可能出現「用相近詞卻不懂」或「想法正確卻表達不同被判錯」。教師如何確認系統判斷與學生真實理解一致？"}]}, {"student": "吳哲維", "time": "8 天前", "questions": [{"label": "問題一（p.220）", "text": "低閱讀能力者易依賴淺層個人經驗而忽略文本脈絡。在數學生活應用題中，教師如何幫助學生同時提升讀題理解與數量關係分析，讓生活經驗成為助力而非阻力？"}, {"label": "問題二（p.221 第 2 段）", "text": "不同能力學生的認知組型各異。在分數、比例、函數等具連貫性的數學單元中，如何在兼顧課綱與全班進度下，依學生概念現狀調整學習順序與支持方式？"}]}, {"student": "陳姸安", "time": "8 天前", "questions": [{"label": "問題一（p.221 第 1 段）", "text": "低閱讀能力者多屬「忽視型」，在數學文字題中常不讀題意、見數字就直接加減乘除。教學現場該如何引導以避免他們逃避閱讀文字的慣性？"}, {"label": "問題二（p.205–207）", "text": "面對 25–30 人的日常課堂，老師不可能一對一降階提問。如何將腦中隱性的「放聲思考」具象化設計於學習單提示欄，讓中低成就學生寫作業有跡可循？"}]}], "teacher_notes": ["陳玟樺老師確認 12/1 由潘家宏擔任最後一場學生專題導讀；潘家宏亦補充簡報與 arXiv 延伸閱讀文獻。"], "resources": [{"label": "潘家宏 11/24(12/1) 報告文獻（華藝線上圖書館 Airiti Library）", "url": "https://www.airitilibrary.com/Article/Detail/2073753X-N202507030006-00006"}, {"label": "潘家宏報告簡報（Google Drive）", "url": "https://drive.google.com/file/d/1Zzbxevfmi8Aj2WEUPuKAlaGi3fUEPX13/view?usp=sharing"}, {"label": "延伸參考論文（arXiv:2407.17349）", "url": "https://arxiv.org/abs/2407.17349"}]}, {"id": "unit-7", "order": 11, "section_label": "12/8 Guest lecture", "date_label": "2026/12/8（二）10:00–11:30", "phase_id": "phase-4", "short_title": "AI 協作與教師實踐講座", "full_title": "專題講座｜從理論到教室：AI 協作下的數學教學設計與教師實踐", "english_title": "Guest Lecture by SUPER Teacher Award Winner Hsiao-Wen Hsu (許校紋老師｜臺中市梧棲國中)", "presenter": "講者：許校紋老師（SUPER 教師獎）／主持人：陳玟樺老師", "posts_count": 3, "comments_count": 5, "overview": "學期壓軸實踐高潮！邀請榮獲 SUPER 教師獎的臺中市梧棲國中許校紋老師蒞臨國北教大科學館 B506A 演講，分享從理論走向真實教室的 AI 協作數學教學設計與實踐哲學。許老師亦於 Padlet 親自共享「國一下對稱與三視圖互動探究教材」及個人專屬教學哲學與 AI 實踐 Padlet，回應全班同學橫跨師培素養、課堂防呆、評量效度、幻覺批判與幾何視覺的八大實戰提問。", "key_focuses": [{"tab_title": "講座資訊與共享資源", "headline": "從理論到教室：SUPER 教師的第一線實踐寶庫", "summary": "主辦單位為國立臺北教育大學數學暨資訊教育學系與高等教育深耕計畫，於 2026 年 12 月 8 日（二）10:00–11:30 在科學館五樓 B506A 教室舉行。許校紋老師現場分享兩項極具價值的開放教學資源。", "highlights": ["資源一（貼文 14）：《國一下數學第二冊｜對稱與三視圖互動探究 n 版》（Google Sites 互動探究教材）。", "資源二（貼文 15）：《向左走・向右走｜校紋老師的數學教學哲學與 AI 實踐》（外部 Padlet 專頁）。"]}, {"tab_title": "AI 時代教師素養與導入邊界", "headline": "哪些概念適合 AI？哪些必須親自操作探索？", "summary": "當 AI 已能協助備課、出題、設計教材甚至分析學習表現，未來數學教師與正在接受師資培育的教程生最需要培養哪些不可取代的核心專業能力？如何判斷哪些概念適合融入 AI，哪些仍須堅持學生動手操作、探索與討論？", "highlights": ["許珮穎提問：師培階段現在就應培養的核心能力，以及「AI 融入 vs. 親自操作探索」的教學判斷準則。"]}, {"tab_title": "課堂防呆與平板落地策略", "headline": "破解能力落差、無帳號限制與同 IP 限流難題", "summary": "國中小學生在打字速度、閱讀理解與英文基礎落差甚大，如何設計課堂節奏與「防呆機制」，讓慢者不挫折、快者不無聊？面對中小學生無手機註冊 AI 帳號、以及自建 API 網頁可能遭遇同教室 Wi-Fi 同 IP 限流與額度控管，第一線有何穩定、免帳號的平板落地做法？", "highlights": ["潘家宏提問一：異質課堂節奏控制與防呆機制設計。", "潘家宏提問二：自建 API 網頁範本 vs. 穩定免帳號課堂平板落地替代方案。"]}, {"tab_title": "作業效度、AI 幻覺與幾何難題", "headline": "拍照解題、超綱招式、LLM 算錯與幾何輔助線", "summary": "同學提出四個最貼近現場的尖銳實戰問題：拍照解題時代如何確保家庭作業的「真實理解」？如何借力使力，把 AI「一本正經胡說八道」的算錯契機轉化為數學論證與批判訓練？學生在段考寫出「AI 教的超綱高中／大學公式」該如何給分？文字難描述、拍照易讀錯的幾何證明與立體圖形，AI 該怎麼用最有效？", "highlights": ["陳姸安：重塑家庭作業設計確保真實理解；善用 AI 計算錯誤培養數學批判論證。", "吳哲維：段考「超綱 AI 解法」給分原則；幾何證明、立體圖形與輔助線的 AI 有效教學策略。"]}], "discussions": [{"student": "許珮穎", "time": "6 天前", "questions": [{"label": "問題一（師培核心素養）", "text": "AI 已能協助備課、設計教材、出題與分析學習表現，未來數學教師最需培養的核心專業能力為何？對正在接受師資培育的教程生，有哪些能力現在就該開始培養？"}, {"label": "問題二（AI 融入邊界）", "text": "如何判斷哪些數學教學內容適合融入 AI，哪些概念仍應以學生親自操作、探索、討論或教師引導為主？"}]}, {"student": "潘家宏", "time": "6 天前", "questions": [{"label": "問題一（差異化防呆）", "text": "國中小學生在打字速度、閱讀理解與英文基礎落差極大，帶 AI 實作課時如何設計課堂節奏或「防呆機制」，讓起步慢者不挫折、進度快者不無聊？"}, {"label": "問題二（免帳號課堂落地）", "text": "中小學生常無手機註冊 AI 帳號，自建網頁串接 API 又怕同教室 Wi-Fi 同 IP 限流與額度控管。以平板帶課經驗，建議自建工具或有更穩定的免帳號落地做法？"}]}, {"student": "陳姸安", "time": "6 天前", "questions": [{"label": "問題一（作業評量效度）", "text": "當拍照解題與 AI 可輕易產出詳解，傳統紙筆回家作業效度受挑戰。應在作業設計上做哪些調整，才能確保學生「真實理解」知識內容？"}, {"label": "問題二（AI 幻覺與數學批判）", "text": "LLM 在多步驟代數與幾何證明偶爾會「一本正經胡說八道」。課堂實踐中是否曾遇 AI 算錯？如何藉此引導學生驗證步驟、培養數學論證與批判能力？"}]}, {"student": "吳哲維", "time": "6 天前", "questions": [{"label": "問題一（段考超綱解法）", "text": "學生問 AI 學到高中甚至大學公式，速度快答案對但超綱。若在段考寫出「AI 教的特別招式」，建議怎麼給分？會要求學生不要這樣寫嗎？"}, {"label": "問題二（幾何與立體圖形）", "text": "幾何證明、立體圖形與畫輔助線難以文字描述、拍照也易誤判。在幾何教學中，AI 怎麼使用才是最有效的？"}]}], "teacher_notes": ["許校紋老師（HsiaoWen Hsu）親自於 Padlet 上傳「國中一年級第二冊《對稱與三視圖互動探究 n 版》」及個人「《向左走・向右走｜校紋老師的數學教學哲學與 AI 實踐》」Padlet 專頁，提供豐富的課堂實踐範例。"], "resources": [{"label": "12/8 專題演講海報（Padlet 展開檢視）", "url": "https://padlet.com/ntue/1151-ntue-theory-and-practice-of-mathematics-education-bilin-s023cwugppo238kle44a/wish/E1P8aXrVvPRyZwA9"}, {"label": "許校紋老師教材：國一下《對稱與三視圖互動探究 n 版》（Google Sites）", "url": "https://sites.google.com/view/0530yl/%E5%B0%8D%E7%A8%B1%E8%88%87%E4%B8%89%E8%A6%96%E5%9C%96%E4%BA%92%E5%8B%95%E6%8E%A2%E7%A9%B6n%E7%89%88"}, {"label": "向左走・向右走｜校紋老師的數學教學哲學與 AI 實踐（外部 Padlet）", "url": "https://padlet.com/tcmath/ai-s02661nmymwakowo8vfc"}]}]};
+    const { meta, units } = COURSE_DATA;
+
+    const state = {
+      activeUnitId: "overview",
+      activeSubTab: "overview", // 'overview' | 'focus-0' | 'focus-1' ... | 'discussions' | 'resources'
+      activePhase: "all",
+      activeStudent: "全部",
+    };
+
+    const courseTabsBar = document.getElementById("courseTabsBar");
+    const salonStage = document.getElementById("salonStage");
+    const phaseFilterBar = document.getElementById("phaseFilterBar");
+    const globalSearch = document.getElementById("globalSearch");
+    const searchDropdown = document.getElementById("searchDropdown");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCourseTabs() {
+      let html = `
+        <button class="course-tab ${state.activeUnitId === "overview" ? "active" : ""}" data-unit="overview">
+          <span class="tab-badge">⚜ 總覽沙龍</span>
+          <span class="tab-title">全學期時間軸與分析</span>
+          <span class="tab-count">4 大階段・跨單元主題</span>
+        </button>
+      `;
+
+      units.forEach((u) => {
+        const hidden = state.activePhase !== "all" && u.phase_id !== state.activePhase ? "hidden-by-phase" : "";
+        const active = state.activeUnitId === u.id ? "active" : "";
+        html += `
+          <button class="course-tab ${active} ${hidden}" data-unit="${u.id}">
+            <span class="tab-badge">No.${String(u.order).padStart(2, "0")} ｜ ${escapeHtml(u.section_label)}</span>
+            <span class="tab-title">${escapeHtml(u.short_title)}</span>
+            <span class="tab-count">${u.key_focuses.length} 項重點・${u.comments_count} 則討論</span>
+          </button>
+        `;
+      });
+
+      courseTabsBar.innerHTML = html;
+      courseTabsBar.querySelectorAll(".course-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeUnitId = btn.dataset.unit;
+          state.activeSubTab = "overview";
+          state.activeStudent = "全部";
+          renderCourseTabs();
+          renderStage();
+        });
+      });
+    }
+
+    function renderOverviewStage() {
+      const subtabs = [
+        { id: "overview", label: "⚜ 課程全景與四階段時間軸" },
+        { id: "themes", label: "⚖️ 跨單元四大核心張力" },
+        { id: "participants", label: "✒️ 參與師生與導讀分工表" },
+      ];
+      if (!subtabs.some((t) => t.id === state.activeSubTab)) {
+        state.activeSubTab = "overview";
+      }
+
+      let subtabHtml = subtabs.map((t) => `
+        <button class="subtab-btn ${state.activeSubTab === t.id ? "active" : ""}" data-sub="${t.id}">
+          ${t.label}
+        </button>
+      `).join("");
+
+      let bodyHtml = "";
+      if (state.activeSubTab === "overview") {
+        bodyHtml = `
+          <div class="stats-grid">
+            <div class="stat-medallion"><div class="stat-num">${meta.stats.sections}</div><div class="stat-label">時間序課程區段</div></div>
+            <div class="stat-medallion"><div class="stat-num">${meta.stats.posts}</div><div class="stat-label">完整收錄貼文</div></div>
+            <div class="stat-medallion"><div class="stat-num">${meta.stats.comments}</div><div class="stat-label">師生深度留言</div></div>
+            <div class="stat-medallion"><div class="stat-num">${meta.stats.phases}</div><div class="stat-label">學期演進階段</div></div>
+          </div>
+          <div class="rococo-card rose-tint">
+            <h3 class="card-heading">📜 課程整體脈絡分析</h3>
+            <p class="card-lead">
+              本課程由國立臺北教育大學數資系 <strong>陳玟樺教授</strong> 主持，循序漸進地引領修課同學從<strong>「臺灣雙語數學教育政策爭議」</strong>出發，深入研讀 <strong>Paul Cobb (1994)</strong> 經典理論〈Where is the mind?〉（建構主義與社會文化論的五部曲對話），再將理論分析工具轉化至臺灣本土實務四大支柱——<strong>課程設計、教學策略與師資培育、素養導向評量、智慧科技融入</strong>，最終以 <strong>12/8 SUPER 教師獎許校紋老師</strong> 的生成式 AI 課堂實踐講座收束，構成一條「從政策反思 → 理論建構 → 本土實務 → AI 教室落地」的完整弧線。
+            </p>
+          </div>
+          <div class="phase-cards-grid">
+            ${meta.phases.map((p) => `
+              <div class="phase-card" data-jump-unit="${p.unit_ids[0]}">
+                <div class="phase-roman">Phase ${p.roman}</div>
+                <div class="phase-title">${escapeHtml(p.name)}</div>
+                <div class="phase-period">⏳ ${escapeHtml(p.period)}</div>
+                <div class="phase-desc">${escapeHtml(p.subtitle)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (state.activeSubTab === "themes") {
+        bodyHtml = `
+          <div class="themes-grid">
+            ${meta.cross_themes.map((th) => `
+              <div class="theme-card">
+                <h3 class="card-heading">${th.icon} ${escapeHtml(th.title)}</h3>
+                <p style="font-size:0.93rem; color: var(--ink-soft);">${escapeHtml(th.summary)}</p>
+                <div class="theme-tags">
+                  ${th.units.map((u) => `<span class="theme-tag">${escapeHtml(u)}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="rococo-card blue-tint">
+            <h3 class="card-heading">🎓 學期導讀與專題分工時間表</h3>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+                <thead>
+                  <tr style="border-bottom: 1.5px solid var(--gold); color: var(--gold-deep); text-align:left;">
+                    <th style="padding:10px 8px;">序號／區段</th>
+                    <th style="padding:10px 8px;">主題單元</th>
+                    <th style="padding:10px 8px;">主責導讀／講者</th>
+                    <th style="padding:10px 8px;">討論量</th>
+                    <th style="padding:10px 8px;">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${units.map((u) => `
+                    <tr style="border-bottom: 1px solid rgba(200,161,84,0.25);">
+                      <td style="padding:10px 8px; font-weight:600; color:var(--blue-deep);">${escapeHtml(u.section_label)}</td>
+                      <td style="padding:10px 8px;">${escapeHtml(u.short_title)}</td>
+                      <td style="padding:10px 8px; color:var(--ink-soft);">${escapeHtml(u.presenter)}</td>
+                      <td style="padding:10px 8px;">${u.comments_count} 則</td>
+                      <td style="padding:10px 8px;">
+                        <button class="student-chip" data-jump-unit="${u.id}">進入單元 ➔</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      salonStage.innerHTML = `
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">⚜ 總覽沙龍 • 全學期課程總覽</div>
+            <h2 class="unit-title">從雙語政策、經典理論到 AI 教室的完整知識地圖</h2>
+            <p class="unit-en-title">Chronological Synthesis of 11 Sections, 15 Posts & 53 Academic Discussions</p>
+          </div>
+          <div class="unit-presenter-box">
+            <strong>核心參與成員</strong>
+            授課：陳玟樺 教授<br/>
+            講者：許校紋 老師<br/>
+            同學：潘家宏、吳哲維、陳姸安、許珮穎
+          </div>
+        </div>
+        <div class="subtabs-bar">${subtabHtml}</div>
+        <div>${bodyHtml}</div>
+        <div class="unit-stepper">
+          <button class="step-btn" disabled>← 已在最前頁</button>
+          <button class="step-btn" id="startCourseBtn">從第 1 單元開始瀏覽（區段 1）→</button>
+        </div>
+      `;
+
+      salonStage.querySelectorAll(".subtab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeSubTab = btn.dataset.sub;
+          renderStage();
+        });
+      });
+      salonStage.querySelectorAll("[data-jump-unit]").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.activeUnitId = el.dataset.jumpUnit;
+          state.activeSubTab = "overview";
+          renderCourseTabs();
+          renderStage();
+          window.scrollTo({ top: 240, behavior: "smooth" });
+        });
+      });
+      document.getElementById("startCourseBtn")?.addEventListener("click", () => {
+        state.activeUnitId = units[0].id;
+        state.activeSubTab = "overview";
+        renderCourseTabs();
+        renderStage();
+      });
+    }
+
+    function renderUnitStage(unit) {
+      const idx = units.findIndex((u) => u.id === unit.id);
+      const prevUnit = idx > 0 ? units[idx - 1] : null;
+      const nextUnit = idx < units.length - 1 ? units[idx + 1] : null;
+
+      // Build Level 2 sub-tabs: Overview + Each Key Focus + Discussions + Resources
+      const subtabs = [
+        { id: "overview", label: "📜 單元導覽", isFocus: false },
+        ...unit.key_focuses.map((f, i) => ({
+          id: `focus-${i}`,
+          label: `✦ 重點 ${i + 1}：${f.tab_title}`,
+          isFocus: true,
+        })),
+        { id: "discussions", label: `💬 同學提問實證（${unit.discussions.reduce((a, d) => a + d.questions.length, 0)} 題）`, isFocus: false },
+        { id: "resources", label: `🔗 教師回饋與資源（${unit.resources.length}）`, isFocus: false },
+      ];
+
+      if (!subtabs.some((t) => t.id === state.activeSubTab)) {
+        state.activeSubTab = "overview";
+      }
+
+      const subtabsHtml = subtabs.map((t) => `
+        <button class="subtab-btn ${t.isFocus ? "focus-tab" : ""} ${state.activeSubTab === t.id ? "active" : ""}" data-sub="${t.id}">
+          ${escapeHtml(t.label)}
+        </button>
+      `).join("");
+
+      let contentHtml = "";
+
+      if (state.activeSubTab === "overview") {
+        contentHtml = `
+          <div class="rococo-card rose-tint">
+            <h3 class="card-heading">📜 本單元課程脈絡與摘要</h3>
+            <p class="card-lead">${escapeHtml(unit.overview)}</p>
+          </div>
+          <div class="rococo-card">
+            <h3 class="card-heading">🗂️ 本單元核心重點分頁總覽（點選任一張卡片進入該重點分頁）</h3>
+            <div class="phase-cards-grid" style="margin-bottom:0;">
+              ${unit.key_focuses.map((f, i) => `
+                <div class="phase-card" data-open-sub="focus-${i}">
+                  <div class="phase-roman">Focus 0${i + 1}</div>
+                  <div class="phase-title">${escapeHtml(f.tab_title)}</div>
+                  <div class="phase-period">${escapeHtml(f.headline)}</div>
+                  <div class="phase-desc">${escapeHtml(f.summary.slice(0, 86))}…</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (state.activeSubTab.startsWith("focus-")) {
+        const fIdx = parseInt(state.activeSubTab.split("-")[1], 10);
+        const focus = unit.key_focuses[fIdx];
+        const showMath = unit.id === "unit-1b" && fIdx === 1;
+        contentHtml = `
+          <div class="rococo-card blue-tint">
+            <div class="unit-kicker" style="margin-bottom:12px;">✦ 重點分頁 0${fIdx + 1} ／ ${escapeHtml(focus.tab_title)}</div>
+            <h3 class="card-heading" style="font-size:1.3rem;">${escapeHtml(focus.headline)}</h3>
+            <p class="card-lead">${escapeHtml(focus.summary)}</p>
+            ${showMath ? `
+              <div class="math-cartouche">
+                (A − B) / c &nbsp;=&nbsp; A / c − B / c &nbsp;&nbsp; (c ≠ 0)
+                <small>陳玟樺老師課堂板書圖示：引導學生從「等分整體、分配除法、提出共同因子」辨認結構關係</small>
+              </div>
+            ` : ""}
+            <h4 style="font-size:0.98rem; color: var(--gold-deep); margin: 16px 0 10px;">❦ 核心論點與實務追問</h4>
+            <ul class="ornate-list">
+              ${focus.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      } else if (state.activeSubTab === "discussions") {
+        if (unit.discussions.length === 0) {
+          contentHtml = `
+            <div class="rococo-card">
+              <h3 class="card-heading">💬 同學提問紀錄</h3>
+              <p class="card-lead" style="color:var(--ink-soft);">本區段（${escapeHtml(unit.section_label)}）目前在 Padlet 上為課程預留欄位，尚無學生留言。</p>
+            </div>
+          `;
+        } else {
+          const students = ["全部", ...unit.discussions.map((d) => d.student)];
+          const filtered = state.activeStudent === "全部"
+            ? unit.discussions
+            : unit.discussions.filter((d) => d.student === state.activeStudent);
+
+          contentHtml = `
+            <div class="student-filter-row">
+              ${students.map((s) => `
+                <button class="student-chip ${state.activeStudent === s ? "active" : ""}" data-student="${escapeHtml(s)}">
+                  ${s === "全部" ? "✦ 全部同學" : `✒️ ${escapeHtml(s)}`}
+                </button>
+              `).join("")}
+            </div>
+            <div class="discussion-grid">
+              ${filtered.map((d) => `
+                <article class="student-card">
+                  <div class="student-header">
+                    <span class="student-name">
+                      <span class="student-avatar">${escapeHtml(d.student.slice(0, 1))}</span>
+                      ${escapeHtml(d.student)}
+                    </span>
+                    <span class="student-time">⏳ ${escapeHtml(d.time)}</span>
+                  </div>
+                  ${d.questions.map((q) => `
+                    <div class="q-block">
+                      <div class="q-label">${escapeHtml(q.label)}</div>
+                      <div class="q-text">${escapeHtml(q.text)}</div>
+                    </div>
+                  `).join("")}
+                </article>
+              `).join("")}
+            </div>
+          `;
+        }
+      } else if (state.activeSubTab === "resources") {
+        contentHtml = `
+          <div class="rococo-card sage-tint">
+            <h3 class="card-heading">🎓 教師回饋與單元註記</h3>
+            <ul class="ornate-list">
+              ${unit.teacher_notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="rococo-card">
+            <h3 class="card-heading">🔗 原始文獻、簡報與外部延伸連結</h3>
+            ${unit.resources.length === 0
+              ? `<p style="color:var(--ink-soft);">本區段尚無外部附件或連結。</p>`
+              : `<div class="resource-list">
+                  ${unit.resources.map((r) => `
+                    <a class="resource-card" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+                      <span class="resource-icon">📎</span>
+                      <div>
+                        <div style="font-weight:600; font-size:0.92rem;">${escapeHtml(r.label)}</div>
+                        <div style="font-size:0.75rem; color:var(--ink-soft); word-break:break-all;">${escapeHtml(r.url.slice(0, 62))}${r.url.length > 62 ? "…" : ""}</div>
+                      </div>
+                    </a>
+                  `).join("")}
+                </div>`
+            }
+          </div>
+        `;
+      }
+
+      salonStage.innerHTML = `
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">No.${String(unit.order).padStart(2, "0")} ｜ ${escapeHtml(unit.section_label)} • ${escapeHtml(unit.date_label)}</div>
+            <h2 class="unit-title">${escapeHtml(unit.full_title)}</h2>
+            <p class="unit-en-title">${escapeHtml(unit.english_title)}</p>
+          </div>
+          <div class="unit-presenter-box">
+            <strong>導讀／主持資訊</strong>
+            ${escapeHtml(unit.presenter)}<br/>
+            貼文數：${unit.posts_count} 篇｜留言數：${unit.comments_count} 則
+          </div>
+        </div>
+        <div class="subtabs-bar" role="tablist">${subtabsHtml}</div>
+        <div>${contentHtml}</div>
+        <div class="unit-stepper">
+          <button class="step-btn" id="prevUnitBtn">
+            ${prevUnit ? `← 上一單元：${escapeHtml(prevUnit.section_label)} ${escapeHtml(prevUnit.short_title)}` : "← 返回總覽沙龍"}
+          </button>
+          <button class="step-btn" id="nextUnitBtn" ${!nextUnit ? "disabled" : ""}>
+            ${nextUnit ? `下一單元：${escapeHtml(nextUnit.section_label)} ${escapeHtml(nextUnit.short_title)} →` : "已抵達最終單元 ❦"}
+          </button>
+        </div>
+      `;
+
+      salonStage.querySelectorAll(".subtab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeSubTab = btn.dataset.sub;
+          renderStage();
+        });
+      });
+      salonStage.querySelectorAll("[data-open-sub]").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.activeSubTab = el.dataset.openSub;
+          renderStage();
+        });
+      });
+      salonStage.querySelectorAll(".student-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeStudent = btn.dataset.student;
+          renderStage();
+        });
+      });
+      document.getElementById("prevUnitBtn")?.addEventListener("click", () => {
+        state.activeUnitId = prevUnit ? prevUnit.id : "overview";
+        state.activeSubTab = "overview";
+        state.activeStudent = "全部";
+        renderCourseTabs();
+        renderStage();
+        window.scrollTo({ top: 220, behavior: "smooth" });
+      });
+      document.getElementById("nextUnitBtn")?.addEventListener("click", () => {
+        if (!nextUnit) return;
+        state.activeUnitId = nextUnit.id;
+        state.activeSubTab = "overview";
+        state.activeStudent = "全部";
+        renderCourseTabs();
+        renderStage();
+        window.scrollTo({ top: 220, behavior: "smooth" });
+      });
+    }
+
+    function renderStage() {
+      if (state.activeUnitId === "overview") {
+        renderOverviewStage();
+      } else {
+        const unit = units.find((u) => u.id === state.activeUnitId) || units[0];
+        renderUnitStage(unit);
+      }
+    }
+
+    // Phase filter
+    phaseFilterBar.querySelectorAll(".phase-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        phaseFilterBar.querySelectorAll(".phase-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activePhase = btn.dataset.phase;
+        renderCourseTabs();
+      });
+    });
+
+    // Global keyword search
+    globalSearch.addEventListener("input", () => {
+      const q = globalSearch.value.trim().toLowerCase();
+      if (!q) {
+        searchDropdown.classList.remove("open");
+        searchDropdown.innerHTML = "";
+        return;
+      }
+      const hits = [];
+      units.forEach((u) => {
+        if ((u.full_title + u.overview + u.english_title).toLowerCase().includes(q)) {
+          hits.push({ unitId: u.id, subTab: "overview", unitLabel: `${u.section_label} ${u.short_title}`, title: u.full_title, snippet: u.overview.slice(0, 68) + "…" });
+        }
+        u.key_focuses.forEach((f, i) => {
+          const hay = (f.tab_title + f.headline + f.summary + f.highlights.join(" ")).toLowerCase();
+          if (hay.includes(q)) {
+            hits.push({ unitId: u.id, subTab: `focus-${i}`, unitLabel: `${u.section_label}｜重點 ${i + 1}`, title: f.tab_title, snippet: f.headline });
+          }
+        });
+        u.discussions.forEach((d) => {
+          d.questions.forEach((qu) => {
+            if ((d.student + qu.label + qu.text).toLowerCase().includes(q)) {
+              hits.push({ unitId: u.id, subTab: "discussions", student: d.student, unitLabel: `${u.section_label}｜${d.student} 提問`, title: qu.label, snippet: qu.text.slice(0, 68) + "…" });
+            }
+          });
+        });
+      });
+
+      if (hits.length === 0) {
+        searchDropdown.innerHTML = `<div class="search-item"><div class="search-item-snippet">找不到與「${escapeHtml(q)}」相符的課程紀錄</div></div>`;
+      } else {
+        searchDropdown.innerHTML = hits.slice(0, 12).map((h, idx) => `
+          <div class="search-item" data-hit="${idx}">
+            <div class="search-item-unit">${escapeHtml(h.unitLabel)}</div>
+            <div class="search-item-title">${escapeHtml(h.title)}</div>
+            <div class="search-item-snippet">${escapeHtml(h.snippet)}</div>
+          </div>
+        `).join("");
+        searchDropdown.querySelectorAll(".search-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const h = hits[parseInt(el.dataset.hit, 10)];
+            state.activePhase = "all";
+            phaseFilterBar.querySelectorAll(".phase-pill").forEach((b) => b.classList.toggle("active", b.dataset.phase === "all"));
+            state.activeUnitId = h.unitId;
+            state.activeSubTab = h.subTab;
+            state.activeStudent = h.student || "全部";
+            searchDropdown.classList.remove("open");
+            globalSearch.value = "";
+            renderCourseTabs();
+            renderStage();
+          });
+        });
+      }
+      searchDropdown.classList.add("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        searchDropdown.classList.remove("open");
+      }
+    });
+
+    // Initial render
+    renderCourseTabs();
+    renderStage();
+  </script>
+</body>
+</html>
